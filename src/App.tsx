@@ -6,6 +6,7 @@ import { doc, getDoc, setDoc, onSnapshot, collection, addDoc, query, where, getD
 import { UserProfile, getLevel } from './types';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
+import { MobileNav } from './components/MobileNav';
 import { Feed } from './components/Feed';
 import { Ranking } from './components/Ranking';
 import { Quizzes } from './components/Quizzes';
@@ -28,6 +29,7 @@ export default function App() {
   const [isSubscribed, setIsSubscribed] = useState<boolean | null>(null);
   const [newMembers, setNewMembers] = useState<UserProfile[]>([]);
   const [ytConfigError, setYtConfigError] = useState<string | null>(null);
+  const [unreadCount, setUnreadCount] = useState(0);
 
   const isAdminEmail = user?.email === 'paul.dievan01@gmail.com';
 
@@ -128,6 +130,25 @@ export default function App() {
     return () => unsubscribe();
   }, [user]);
 
+  // Fetch unread notifications count
+  useEffect(() => {
+    if (!user) {
+      setUnreadCount(0);
+      return;
+    }
+    const q = query(
+      collection(db, 'notifications'),
+      where('recipientUid', '==', user.uid),
+      where('read', '==', false)
+    );
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      setUnreadCount(snapshot.size);
+    }, (error) => {
+      handleFirestoreError(error, OperationType.LIST, 'notifications');
+    });
+    return () => unsubscribe();
+  }, [user]);
+
   const seedQuizzes = async () => {
     if (userProfile?.role !== 'admin') return;
     
@@ -204,13 +225,25 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-black text-zinc-300 font-sans selection:bg-lime-500 selection:text-black">
+      <div className="min-h-screen bg-black text-zinc-300 font-sans selection:bg-lime-500 selection:text-black pb-20 lg:pb-0">
         <Navbar 
           userProfile={userProfile} 
           activeTab={activeTab} 
           setActiveTab={setActiveTab} 
           setTargetUserId={setTargetUserId} 
+          unreadCount={unreadCount}
         />
+        
+        {user && (
+          <MobileNav 
+            activeTab={activeTab} 
+            setActiveTab={(tab) => {
+              setActiveTab(tab);
+              setTargetUserId(null);
+            }} 
+            unreadCount={unreadCount}
+          />
+        )}
         
         {isAdminEmail && ytConfigError && (
           <div className="fixed top-20 left-4 right-4 lg:left-68 z-40 bg-red-600 text-white px-6 py-3 rounded-2xl flex items-center justify-between shadow-2xl animate-bounce">

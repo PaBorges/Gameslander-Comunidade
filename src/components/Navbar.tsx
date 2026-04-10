@@ -11,6 +11,7 @@ interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   setTargetUserId: (uid: string | null) => void;
+  unreadCount: number;
 }
 
 const getHighResPhoto = (url: string | undefined | null) => {
@@ -18,9 +19,8 @@ const getHighResPhoto = (url: string | undefined | null) => {
   return url.replace(/=s\d+-c/, '=s512-c');
 };
 
-export const Navbar: React.FC<NavbarProps> = ({ userProfile, activeTab, setActiveTab, setTargetUserId }) => {
+export const Navbar: React.FC<NavbarProps> = ({ userProfile, activeTab, setActiveTab, setTargetUserId, unreadCount }) => {
   const [user] = useAuthState(auth);
-  const [unreadCount, setUnreadCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<{ users: any[], posts: any[] }>({ users: [], posts: [] });
   const [isSearching, setIsSearching] = useState(false);
@@ -76,21 +76,6 @@ export const Navbar: React.FC<NavbarProps> = ({ userProfile, activeTab, setActiv
 
     return () => clearTimeout(delayDebounceFn);
   }, [searchQuery]);
-
-  useEffect(() => {
-    if (!user) return;
-    const q = query(
-      collection(db, 'notifications'),
-      where('recipientUid', '==', user.uid),
-      where('read', '==', false)
-    );
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      setUnreadCount(snapshot.size);
-    }, (error) => {
-      handleFirestoreError(error, OperationType.LIST, 'notifications');
-    });
-    return () => unsubscribe();
-  }, [user]);
 
   const handleLogin = async () => {
     try {

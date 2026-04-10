@@ -435,7 +435,7 @@ export const Feed: React.FC<FeedProps> = ({ userProfile }) => {
         </div>
 
         {/* Sidebar Rankings */}
-        <div className="space-y-8">
+        <div className="hidden lg:block space-y-8">
           {/* XP Ranking */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 shadow-xl">
             <h3 className="text-lg font-black text-white tracking-tight flex items-center gap-2 mb-6">

@@ -38,9 +38,9 @@ export const Memorial: React.FC = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-12 pb-20">
+    <div className="max-w-6xl mx-auto space-y-12 pb-20 px-4 md:px-0">
       {/* Hero Section */}
-      <div className="relative overflow-hidden rounded-[40px] bg-zinc-900 border border-zinc-800 p-12 text-center space-y-6 shadow-2xl">
+      <div className="relative overflow-hidden rounded-[32px] md:rounded-[40px] bg-zinc-900 border border-zinc-800 p-6 md:p-12 text-center space-y-6 shadow-2xl">
         <div className="absolute inset-0 bg-gradient-to-b from-lime-500/10 to-transparent opacity-50" />
         <div className="absolute -top-24 -left-24 w-64 h-64 bg-lime-500/20 rounded-full blur-[100px]" />
         <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-lime-500/20 rounded-full blur-[100px]" />
@@ -51,30 +51,30 @@ export const Memorial: React.FC = () => {
           className="relative inline-block"
         >
           <div className="absolute inset-0 bg-lime-500 blur-2xl opacity-20 animate-pulse" />
-          <Trophy className="w-20 h-20 text-lime-500 mx-auto relative" />
+          <Trophy className="w-12 h-12 md:w-20 md:h-20 text-lime-500 mx-auto relative" />
         </motion.div>
 
         <div className="relative space-y-2">
-          <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter leading-none uppercase">
+          <h1 className="text-3xl md:text-7xl font-black text-white tracking-tighter leading-none uppercase">
             MEMORIAL DOS<br />
             <span className="text-lime-500">INSCRITOS</span>
           </h1>
-          <p className="text-zinc-500 text-lg md:text-xl font-medium max-w-2xl mx-auto">
+          <p className="text-zinc-500 text-sm md:text-xl font-medium max-w-2xl mx-auto">
             Uma homenagem eterna aos membros que mais fortalecem o canal <span className="text-white font-bold">Gameslandia X</span> com sua presença e interação.
           </p>
         </div>
 
-        <div className="relative flex items-center justify-center gap-8 pt-4">
+        <div className="relative flex items-center justify-center gap-4 md:gap-8 pt-4">
           <div className="flex flex-col items-center">
-            <span className="text-3xl font-black text-white">{topCommenters.length}</span>
-            <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Lendas Eternizadas</span>
+            <span className="text-xl md:text-3xl font-black text-white">{topCommenters.length}</span>
+            <span className="text-[8px] md:text-[10px] font-black text-zinc-500 uppercase tracking-widest">Lendas Eternizadas</span>
           </div>
-          <div className="w-px h-12 bg-zinc-800" />
+          <div className="w-px h-8 md:h-12 bg-zinc-800" />
           <div className="flex flex-col items-center">
-            <span className="text-3xl font-black text-lime-500">
+            <span className="text-xl md:text-3xl font-black text-lime-500">
               {topCommenters.reduce((acc, curr) => acc + curr.count, 0)}
             </span>
-            <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Interações Totais</span>
+            <span className="text-[8px] md:text-[10px] font-black text-zinc-500 uppercase tracking-widest">Interações Totais</span>
           </div>
         </div>
       </div>

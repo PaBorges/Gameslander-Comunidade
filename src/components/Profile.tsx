@@ -115,8 +115,8 @@ export const Profile: React.FC<ProfileProps> = ({ userProfile: currentUserProfil
           <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" />
         </div>
         
-        <div className="px-8 pb-8 relative">
-          <div className="flex flex-col md:flex-row items-end gap-6 -mt-16 mb-8">
+        <div className="px-4 md:px-8 pb-8 relative">
+          <div className="flex flex-col md:flex-row items-center md:items-end gap-6 -mt-16 mb-8">
             <div className="relative group">
               <img 
                 src={highResPhoto || ''} 
