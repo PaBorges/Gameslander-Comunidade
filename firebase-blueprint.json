@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and gamification data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "photoURL": { "type": "string", "description": "User's profile photo URL" },
+        "xp": { "type": "integer", "description": "Total experience points" },
+        "level": { "type": "string", "description": "Current level name (Recruta, Hardcore, Lenda, Elite)" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["uid", "displayName", "xp", "level", "role"]
+    },
+    "XPLog": {
+      "title": "XPLog",
+      "description": "Log of XP gains for a user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User UID" },
+        "amount": { "type": "integer", "description": "XP amount gained" },
+        "reason": { "type": "string", "description": "Reason for XP gain (e.g., 'login', 'comment', 'quiz')" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the XP was gained" }
+      },
+      "required": ["uid", "amount", "reason", "timestamp"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social feed post",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "description": "Author's UID" },
+        "authorName": { "type": "string", "description": "Author's display name" },
+        "authorPhoto": { "type": "string", "description": "Author's photo URL" },
+        "content": { "type": "string", "description": "Post content" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "likesCount": { "type": "integer", "description": "Number of likes" }
+      },
+      "required": ["authorUid", "authorName", "content", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a post",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Parent post ID" },
+        "authorUid": { "type": "string", "description": "Author's UID" },
+        "authorName": { "type": "string", "description": "Author's display name" },
+        "authorPhoto": { "type": "string", "description": "Author's photo URL" },
+        "content": { "type": "string", "description": "Comment content" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["postId", "authorUid", "authorName", "content", "createdAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Quiz definition",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Quiz title" },
+        "description": { "type": "string", "description": "Quiz description" },
+        "questions": { "type": "array", "description": "List of questions" },
+        "xpReward": { "type": "integer", "description": "XP reward for completing the quiz" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "questions", "xpReward"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "User's attempt on a quiz",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User's UID" },
+        "quizId": { "type": "string", "description": "Quiz ID" },
+        "score": { "type": "integer", "description": "Score achieved" },
+        "xpEarned": { "type": "integer", "description": "XP earned from this attempt" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the attempt was made" }
+      },
+      "required": ["uid", "quizId", "score", "xpEarned", "timestamp"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "description": "Recipient's UID" },
+        "senderUid": { "type": "string", "description": "Sender's UID" },
+        "senderName": { "type": "string", "description": "Sender's display name" },
+        "senderPhoto": { "type": "string", "description": "Sender's photo URL" },
+        "type": { "type": "string", "enum": ["mention_post", "mention_comment", "like", "comment", "comment_thread"], "description": "Notification type" },
+        "postId": { "type": "string", "description": "Related post ID" },
+        "read": { "type": "boolean", "description": "Whether the notification has been read" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["recipientUid", "senderUid", "senderName", "type", "postId", "read", "createdAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Official blog post",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Post title" },
+        "content": { "type": "string", "description": "Post content" },
+        "authorName": { "type": "string", "description": "Author name" },
+        "thumbnailUrl": { "type": "string", "description": "Thumbnail image URL" },
+        "videoUrl": { "type": "string", "description": "Related YouTube video URL" },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "Post tags" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "content", "authorName", "tags", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "User", "description": "User profiles" },
+    "/xp_logs/{logId}": { "schema": "XPLog", "description": "XP gain history" },
+    "/posts/{postId}": { "schema": "Post", "description": "Social feed posts" },
+    "/posts/{postId}/comments/{commentId}": { "schema": "Comment", "description": "Comments on posts" },
+    "/quizzes/{quizId}": { "schema": "Quiz", "description": "Quiz definitions" },
+    "/quiz_attempts/{attemptId}": { "schema": "QuizAttempt", "description": "User quiz attempts" },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User notifications" },
+    "/blog_posts/{postId}": { "schema": "BlogPost", "description": "Official blog posts" }
+  }
+}
